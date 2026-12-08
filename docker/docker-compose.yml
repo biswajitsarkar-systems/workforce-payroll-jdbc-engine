@@ -3,6 +3,7 @@ services:
     image: mysql:8.0
     container_name: workforce-payroll-mysql
     restart: unless-stopped
+    command: --log-bin-trust-function-creators=1
     environment:
       MYSQL_ROOT_PASSWORD: root_dev_password
       MYSQL_DATABASE: workforce_payroll
