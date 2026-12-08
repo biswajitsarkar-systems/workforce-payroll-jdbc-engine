@@ -1,0 +1,15 @@
+# Copy this file to db.properties for local runs (db.properties is git-ignored).
+# Environment variables (DB_URL, DB_USER, DB_PASSWORD) always take precedence.
+
+db.url=jdbc:mysql://localhost:3306/workforce_payroll?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata&rewriteBatchedStatements=true&cachePrepStmts=true&prepStmtCacheSize=250&prepStmtCacheSqlLimit=2048&useServerPrepStmts=true
+db.user=workforce_user
+db.password=workforce_dev_password
+
+# HikariCP Tuning
+db.pool.name=WorkforcePayrollHikariPool
+db.pool.maxSize=10
+db.pool.minIdle=2
+db.pool.connectionTimeoutMs=10000
+db.pool.idleTimeoutMs=300000
+db.pool.maxLifetimeMs=1800000
+db.pool.leakDetectionThresholdMs=3000

@@ -1,0 +1,10 @@
+# Copy this file to db.test.properties for JUnit 5 DB integration tests (git-ignored).
+# Environment variables (TEST_DB_URL, TEST_DB_USER, TEST_DB_PASSWORD) override these values.
+
+db.url=jdbc:mysql://localhost:3306/workforce_payroll_test?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata&rewriteBatchedStatements=true&allowMultiQueries=true
+db.user=workforce_user
+db.password=workforce_dev_password
+db.pool.name=WorkforceTestHikariPool
+db.pool.maxSize=5
+db.pool.minIdle=1
+db.pool.leakDetectionThresholdMs=3000

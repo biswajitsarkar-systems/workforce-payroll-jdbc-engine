@@ -1,0 +1,15 @@
+target/
+.idea/
+*.iml
+out/
+.vscode/
+.env
+.env.*
+src/main/resources/db.properties
+src/test/resources/db.test.properties
+db.properties
+db.test.properties
+*.log
+logs/
+.DS_Store
+Thumbs.db
