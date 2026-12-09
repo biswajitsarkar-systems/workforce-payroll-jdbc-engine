@@ -3,7 +3,7 @@
 
 db.url=jdbc:mysql://localhost:3306/workforce_payroll_test?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata&rewriteBatchedStatements=true&allowMultiQueries=true
 db.user=workforce_user
-db.password=workforce_dev_password
+db.password=CHANGE_ME_DB_PASSWORD
 db.pool.name=WorkforceTestHikariPool
 db.pool.maxSize=5
 db.pool.minIdle=1

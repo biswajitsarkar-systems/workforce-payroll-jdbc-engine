@@ -5,21 +5,16 @@ services:
     restart: unless-stopped
     command: --log-bin-trust-function-creators=1
     environment:
-      MYSQL_ROOT_PASSWORD: root_dev_password
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
       MYSQL_DATABASE: workforce_payroll
-      MYSQL_USER: workforce_user
-      MYSQL_PASSWORD: workforce_dev_password
-      TZ: Asia/Kolkata
+      MYSQL_USER: ${MYSQL_USER:-workforce_user}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in .env}
     ports:
-      - "${MYSQL_HOST_PORT:-3306}:3306"
+      - "3306:3306"
     volumes:
-      - workforce_mysql_data:/var/lib/mysql
-      - ./init:/docker-entrypoint-initdb.d:ro
+      - ./init:/docker-entrypoint-initdb.d
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-proot_dev_password"]
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p$$MYSQL_ROOT_PASSWORD"]
       interval: 10s
       timeout: 5s
-      retries: 10
-
-volumes:
-  workforce_mysql_data:
+      retries: 5

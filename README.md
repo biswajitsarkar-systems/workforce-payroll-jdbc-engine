@@ -119,7 +119,9 @@ flowchart LR
 
 **Option A — Docker Compose (fastest):**
 ```powershell
-docker compose -f docker/docker-compose.yml up -d
+Copy-Item .env.example .env
+# Edit .env with your local passwords, then start MySQL 8:
+docker compose --env-file .env -f docker/docker-compose.yml up -d
 ```
 
 **Option B — Local MySQL 8.0:**
@@ -190,3 +192,4 @@ mvn clean test
 - **Simplified Payroll Rules:** Monthly payroll applies a flat 10% allowance rate and a 22-working-day pro-rata deduction formula without statutory tax slabs (PF/TDS/ESI).
 - **Console UI Only:** Exposes an interactive terminal CLI rather than a REST API (no Spring/web layer by design to keep Week 12 focused on pure JDBC).
 - **Integration Tests Require Live MySQL 8:** Tests run against a real `workforce_payroll_test` database rather than an in-memory H2 mock so MySQL-specific triggers, `STORED` generated columns, and window functions are faithfully verified.
+- **Payroll Eligibility & Proration Scope:** `PayrollService.runMonthlyPayroll` processes `ACTIVE` employees only (`ON_LEAVE` staff are excluded) and does not prorate base salary by hire date for mid-month joiners.
